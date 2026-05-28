@@ -13,8 +13,7 @@
 #import "CSUICleanViewController.h"
 #import "CSEntrySettingsViewController.h"
 #import "CSChatAttachmentSettingsViewController.h"
-#import "CSVersionSettingsViewController.h"
-#import "CSUpdateControlViewController.h"
+#import "CSFollowPublicAccountViewController.h"
 #import "CSMessageTimeSettingsViewController.h"
 #import "CSInputTextSettingsViewController.h"
 #import "CSResetSettingsViewController.h"
@@ -517,17 +516,11 @@ static NSString * const kUserAgreementAcceptedKey = @"com.wechat.tweak.user.agre
                                                         iconColor:[UIColor systemBrownColor]
                                                           detail:nil];
     
-    // 添加版本控制项到插件设置组
-    CSSettingItem *versionControlItem = [CSSettingItem itemWithTitle:@"版本控制"
-                                                          iconName:@"gear.circle"
-                                                         iconColor:[UIColor systemIndigoColor]
-                                                           detail:nil];
-    
-    // 添加热更新控制项
-    CSSettingItem *updateControlItem = [CSSettingItem itemWithTitle:@"更新控制"
-                                                          iconName:@"xmark.shield.fill"
-                                                         iconColor:[UIColor systemRedColor]
-                                                           detail:nil];
+    // 添加关注公众号项到插件设置组
+    CSSettingItem *followPublicAccountItem = [CSSettingItem itemWithTitle:@"关注公众号"
+                                                                    iconName:@"text.bubble"
+                                                                   iconColor:[UIColor systemGreenColor]
+                                                                     detail:nil];
     
     // 添加重置设置项
     CSSettingItem *resetSettingsItem = [CSSettingItem itemWithTitle:@"重置设置"
@@ -537,8 +530,7 @@ static NSString * const kUserAgreementAcceptedKey = @"com.wechat.tweak.user.agre
     
     CSSettingSection *pluginSection = [CSSettingSection sectionWithHeader:@"插件设置"
                                                                  items:@[entrySettingsItem, 
-                                                                        versionControlItem,
-                                                                        updateControlItem,
+                                                                        followPublicAccountItem,
                                                                         resetSettingsItem]];
     
     // 关于组
@@ -682,15 +674,10 @@ static NSString * const kUserAgreementAcceptedKey = @"com.wechat.tweak.user.agre
             CSInputTextSettingsViewController *inputTextVC = [[CSInputTextSettingsViewController alloc] initWithStyle:UITableViewStyleInsetGrouped];
             [self.navigationController pushViewController:inputTextVC animated:YES];
         }
-        // 处理版本控制点击
-        else if ([item.title isEqualToString:@"版本控制"]) {
-            CSVersionSettingsViewController *versionVC = [[CSVersionSettingsViewController alloc] initWithStyle:UITableViewStyleInsetGrouped];
-            [self.navigationController pushViewController:versionVC animated:YES];
-        }
-        // 处理热更新控制点击
-        else if ([item.title isEqualToString:@"更新控制"]) {
-            CSUpdateControlViewController *updateControlVC = [[CSUpdateControlViewController alloc] initWithStyle:UITableViewStyleInsetGrouped];
-            [self.navigationController pushViewController:updateControlVC animated:YES];
+        // 处理关注公众号点击
+        else if ([item.title isEqualToString:@"关注公众号"]) {
+            CSFollowPublicAccountViewController *followPublicAccountVC = [[CSFollowPublicAccountViewController alloc] initWithStyle:UITableViewStyleInsetGrouped];
+            [self.navigationController pushViewController:followPublicAccountVC animated:YES];
         }
         // 处理重置设置点击
         else if ([item.title isEqualToString:@"重置设置"]) {
